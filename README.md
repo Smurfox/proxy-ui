@@ -168,6 +168,8 @@ A button component powered by `motion-v` for smooth press animations.
 | `iconSize`       | `string`                                                                            | —           | Size passed to the icon-only `Icon` component.                   |
 | `iconColor`      | `string`                                                                            | —           | Color name appended as `text-{iconColor}` to the icon-only icon. |
 | `customClass`    | `string`                                                                            | —           | Extra Tailwind classes merged into the final class list. Combines with the variant/color and wins on conflicts via `tailwind-merge`. Used alone with `color="custom"` to define the entire color scheme. |
+| `shortcut`       | `string \| string[]`                                                                | —           | Keyboard shortcut that triggers the button (`'mod+k'` or `['mod', 'k']`). Shows a [`PUKbd`](#pukbd) hint after the label and listens for the combo globally. See [Keyboard shortcuts](#keyboard-shortcuts). |
+| `hideShortcut`   | `boolean`                                                                           | `false`     | Keeps the shortcut working but hides the hint.                   |
 
 **Examples**
 
@@ -221,7 +223,35 @@ A button component powered by `motion-v` for smooth press animations.
 <PUButton>
   <span>Custom content</span>
 </PUButton>
+
+<!-- Keyboard shortcut: shows ⌘K on macOS / Ctrl K elsewhere and clicks the button when pressed -->
+<PUButton label="Search" start-icon="lucide:search" shortcut="mod+k" @click="openSearch" />
 ```
+
+#### Keyboard shortcuts
+
+Set `shortcut` and the button shows the combo as a key hint and clicks itself when the combo is pressed:
+
+```vue
+<PUButton label="Save" color="primary" shortcut="mod+s" @click="save" />
+<PUButton label="New item" variant="flat" shortcut="n" @click="create" />
+<PUButton label="Cancel" variant="ghost" shortcut="escape" @click="close" />
+
+<!-- Submit buttons submit their form, just like a real click -->
+<PUButton type="submit" label="Send" shortcut="mod+enter" />
+
+<!-- Shortcut active, hint hidden -->
+<PUButton label="Refresh" shortcut="mod+r" hide-shortcut />
+```
+
+- The press animation plays when the shortcut fires, so users see which button they triggered.
+- The hint uses `PUKbd` with `color="inherit"`, so it matches every variant and color. It isn't shown on `isIconOnly` buttons, but the shortcut still works there.
+- `mod` means ⌘ on macOS and Ctrl on Windows/Linux. Use it for cross-platform shortcuts. Key names are listed under [`PUKbd`](#pukbd).
+- Shortcuts with Ctrl/⌘/Alt (`mod+s`) also fire while the user is typing in an input. Plain keys (`n`, `escape`, `shift+a`) don't, so they never get in the way of typing.
+- A plain `enter` or `space` shortcut doesn't fire while a button or link has focus. Those keys still activate the focused element, as usual.
+- Shortcuts are ignored while the button is `disabled` or `loading`, or hidden (`v-show`, closed dialogs, inactive tabs). Holding the key down fires once.
+- The button gets an `aria-keyshortcuts` attribute so screen readers announce the shortcut.
+- The page listens for the shortcut only while the button is mounted. If two visible buttons share a shortcut, the one that mounted first wins.
 
 > `customClass` is now **additive**: it's merged into the class list through `tailwind-merge`, so conflicting utilities (`text-*`, `bg-*`, `font-*`, etc.) override the variant/color defaults automatically. Use `color="custom"` only when you want to fully replace the color scheme rather than override individual properties.
 
@@ -993,6 +1023,87 @@ A compact component for displaying small pieces of information.
 
 ---
 
+### PUKbd
+
+Displays keyboard keys and shortcuts. Modifiers render for the user's platform: `mod+k` shows **⌘K** on macOS and **Ctrl K** on Windows/Linux.
+
+```vue
+<PUKbd keys="mod+k" />
+```
+
+**Props**
+
+| Prop          | Type                                                                                             | Default     | Description                                                                                   |
+| ------------- | ------------------------------------------------------------------------------------------------ | ----------- | --------------------------------------------------------------------------------------------- |
+| `keys`        | `string \| string[]`                                                                             | —           | Keys to render, as `'mod+shift+p'` or `['mod', 'shift', 'p']`. Named keys are listed below. Other values are shown as-is (single letters in uppercase). |
+| `label`       | `string`                                                                                         | —           | Extra text rendered after `keys`. If omitted, uses the default slot.                          |
+| `size`        | `'sm' \| 'md' \| 'lg'`                                                                           | `'md'`      | Height and font size (16 / 20 / 24 px tall).                                                  |
+| `variant`     | `'default' \| 'outline' \| 'flat'`                                                               | `'default'` | `default` is a solid fill, `outline` a keycap with a thicker bottom border, `flat` a tinted background. |
+| `color`       | `'default' \| 'ios' \| 'primary' \| 'danger' \| 'success' \| 'warning' \| 'inherit' \| 'custom'` | `'default'` | Color scheme. `inherit` takes the parent's text color and tints the background with it, for use inside buttons, links or colored text. |
+| `rounded`     | `'none' \| 'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl' \| 'full'`                                       | `'md'`      | Border radius.                                                                                |
+| `customClass` | `string`                                                                                         | —           | Extra Tailwind classes, merged via `tailwind-merge`. Used alone with `color="custom"` to define the entire color scheme. |
+
+**Key names**
+
+| Name                       | macOS   | Windows / Linux | Notes                                                     |
+| -------------------------- | ------- | --------------- | --------------------------------------------------------- |
+| `mod`                      | ⌘       | Ctrl            | The cross-platform "command" key. Use this for shortcuts. |
+| `meta`                     | ⌘       | Win             |                                                           |
+| `ctrl`                     | ⌃       | Ctrl            |                                                           |
+| `alt`                      | ⌥       | Alt             |                                                           |
+| `shift`                    | ⇧       | ⇧               | Always the symbol.                                        |
+| `command` / `cmd`          | ⌘       | ⌘               | Always the macOS symbol, e.g. for docs pages.             |
+| `control`                  | ⌃       | ⌃               | Always the macOS symbol.                                  |
+| `option` / `opt`           | ⌥       | ⌥               | Always the macOS symbol.                                  |
+| `enter` / `return`         | ↵       | ↵               |                                                           |
+| `escape` / `esc`           | Esc     | Esc             |                                                           |
+| `tab`                      | ⇥       | ⇥               |                                                           |
+| `space`                    | Space   | Space           |                                                           |
+| `backspace`                | ⌫       | ⌫               |                                                           |
+| `delete` / `del`           | ⌦       | ⌦               | Forward delete.                                           |
+| `capslock`                 | ⇪       | ⇪               |                                                           |
+| `up` `down` `left` `right` | ↑ ↓ ← → | ↑ ↓ ← →         | `arrowup`, etc. also work.                                |
+| `pageup` / `pagedown`      | ⇞ ⇟     | ⇞ ⇟             |                                                           |
+| `home` / `end`             | ↖ ↘     | ↖ ↘             |                                                           |
+| `fn`                       | fn      | fn              |                                                           |
+
+Any other key (`k`, `/`, `f5`, …) is rendered as written. To use the plus key itself, put it last: `mod++`.
+
+> The platform is detected after mount. Server rendering and the first client render use the Windows/Linux labels so hydration matches, then macOS users see ⌘/⌥ right after mount.
+
+**Examples**
+
+```vue
+<!-- Basic -->
+<PUKbd keys="mod+k" />
+<PUKbd :keys="['mod', 'shift', 'p']" />
+<PUKbd keys="escape" />
+
+<!-- Keys + slot (or label) -->
+<PUKbd :keys="['mod']">K</PUKbd>
+<PUKbd keys="shift" label="Tab" />
+
+<!-- Always macOS symbols -->
+<PUKbd keys="command+k" />
+<PUKbd keys="option+d" />
+
+<!-- Variants -->
+<PUKbd keys="mod+k" variant="default" />
+<PUKbd keys="mod+k" variant="outline" />
+<PUKbd keys="mod+k" variant="flat" color="primary" />
+
+<!-- Sizes -->
+<PUKbd keys="mod+k" size="sm" />
+<PUKbd keys="mod+k" size="lg" />
+
+<!-- Inherits the surrounding color -->
+<p class="text-primary">Press <PUKbd keys="mod+s" color="inherit" /> to save</p>
+```
+
+> `PUKbd` only displays keys. To make a button respond to a shortcut, use [`PUButton`'s `shortcut` prop](#keyboard-shortcuts).
+
+---
+
 ### PUTabs
 
 A tabbed interface component with smooth animations.
@@ -1465,6 +1576,13 @@ import type {
   ChipVariant,
   ChipColor,
   ChipRounded,
+  KbdProps,
+  KbdKey,
+  KbdKeys,
+  KbdSize,
+  KbdVariant,
+  KbdColor,
+  KbdRounded,
   CardProps,
   CardVariant,
   AvatarSize,
