@@ -50,6 +50,72 @@ export interface ButtonProps {
   customClass?: string
 }
 
+/**
+ * Named keys understood by `PUKbd` and `PUButton`'s `shortcut`.
+ * `mod`, `meta`, `ctrl` and `alt` render per platform (⌘ on macOS, Ctrl on
+ * Windows/Linux…); `command`, `control`, `option` and `shift` always render the symbol (⌘ ⌃ ⌥ ⇧).
+ */
+export type KbdKey
+  = | 'mod'
+    | 'meta'
+    | 'command'
+    | 'cmd'
+    | 'ctrl'
+    | 'control'
+    | 'alt'
+    | 'option'
+    | 'shift'
+    | 'enter'
+    | 'escape'
+    | 'esc'
+    | 'tab'
+    | 'space'
+    | 'backspace'
+    | 'delete'
+    | 'capslock'
+    | 'up'
+    | 'down'
+    | 'left'
+    | 'right'
+    | 'pageup'
+    | 'pagedown'
+    | 'home'
+    | 'end'
+    | 'fn'
+
+/** A combo as a `+`-separated string (`'mod+k'`) or as a list of keys (`['mod', 'k']`). */
+export type KbdKeys = string | (KbdKey | (string & Record<never, never>))[]
+
+export type KbdSize = 'sm' | 'md' | 'lg'
+export type KbdVariant = 'default' | 'outline' | 'flat'
+export type KbdColor
+  = | 'default'
+    | 'ios'
+    | 'primary'
+    | 'danger'
+    | 'success'
+    | 'warning'
+    | 'inherit'
+    | 'custom'
+export type KbdRounded
+  = | 'none'
+    | 'xs'
+    | 'sm'
+    | 'md'
+    | 'lg'
+    | 'xl'
+    | 'full'
+
+export interface KbdProps {
+  keys?: KbdKeys
+  label?: string
+  size?: KbdSize
+  variant?: KbdVariant
+  color?: KbdColor
+  rounded?: KbdRounded
+  customClass?: string
+}
+
 export type ChipSize = 'sm' | 'md' | 'lg'
 export type ChipVariant = 'default' | 'secondary' | 'outline' | 'flat' | 'soft'
 export type ChipColor

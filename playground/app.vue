@@ -37,6 +37,7 @@
         <div class="col-span-1 md:col-span-5 max-h-[85vh] overflow-y-auto">
           <DemoButtons v-if="activeTab === 'buttons'" />
           <DemoChips v-else-if="activeTab === 'chips'" />
+          <DemoKbd v-else-if="activeTab === 'kbd'" />
           <DemoAvatars v-else-if="activeTab === 'avatars'" />
           <DemoCards v-else-if="activeTab === 'cards'" />
           <DemoInputs v-else-if="activeTab === 'inputs'" />
@@ -67,6 +68,7 @@ const activeTab = ref('buttons')
 const demoTabs = [
   { label: 'Buttons', value: 'buttons' },
   { label: 'Chips', value: 'chips' },
+  { label: 'Kbd', value: 'kbd' },
   { label: 'Avatars', value: 'avatars' },
   { label: 'Cards', value: 'cards' },
   { label: 'Inputs', value: 'inputs' },
