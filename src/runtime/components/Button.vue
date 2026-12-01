@@ -1,7 +1,10 @@
 <template>
   <motion.button
+    ref="buttonRef"
     :type="props.type"
     :class="buttonClass"
+    :aria-keyshortcuts="ariaKeyshortcuts"
+    :animate="isShortcutPressed ? { scale: 0.95 } : { scale: 1 }"
     :while-press="disabled || loading ? {} : { scale: 0.95 }"
     @click="emit('click', $event)"
   >
@@ -45,19 +48,39 @@
         class="ml-2"
         :class="endIconClass"
       />
+      <!-- aria-hidden: the combo is already announced through aria-keyshortcuts -->
+      <Kbd
+        v-if="shortcut && !hideShortcut"
+        :keys="shortcut"
+        :size="size"
+        :rounded="kbdRounded[rounded]"
+        color="inherit"
+        class="ml-2"
+        aria-hidden="true"
+      />
     </template>
   </motion.button>
 </template>
 
 <script setup lang="ts">
 import { motion } from 'motion-v'
-import { computed } from 'vue'
+import { computed, onBeforeUnmount, ref, watch } from 'vue'
 import { twMerge } from 'tailwind-merge'
+import Kbd from './Kbd.vue'
+import {
+  isKeyOwnedByTarget,
+  matchesShortcut,
+  parseKeys,
+  toAriaKeyshortcuts,
+  useIsMac,
+} from '../composables/keyboard'
 import type {
   ButtonSize,
   ButtonVariant,
   ButtonColor,
   ButtonRounded,
+  KbdKeys,
+  KbdRounded,
 } from '../types'
 
 const sizes = {
@@ -91,6 +114,18 @@ const roundedClasses = {
   'full': 'rounded-full',
 } as const
 
+// The shortcut badge is ~half the button's height, so it gets roughly half the radius
+const kbdRounded = {
+  'none': 'none',
+  'xs': 'xs',
+  'sm': 'xs',
+  'md': 'sm',
+  'lg': 'sm',
+  'xl': 'md',
+  '2xl': 'lg',
+  'full': 'full',
+} as const satisfies Record<ButtonRounded, KbdRounded>
+
 const emit = defineEmits<{
   click: [event: MouseEvent]
 }>()
@@ -114,6 +149,8 @@ const props = withDefaults(
     iconSize?: string
     iconColor?: string
     customClass?: string
+    shortcut?: KbdKeys
+    hideShortcut?: boolean
   }>(),
   {
     type: 'button',
@@ -194,6 +231,53 @@ function getColorBtn(variant: ButtonVariant, color: ButtonColor) {
       return defaultColorClasses[color]
   }
 }
+// #endregion
+
+// #region Keyboard shortcut
+const buttonRef = ref<{ $el: unknown } | null>(null)
+const isMac = useIsMac()
+const shortcutKeys = computed(() => parseKeys(props.shortcut))
+const ariaKeyshortcuts = computed(() =>
+  toAriaKeyshortcuts(shortcutKeys.value, isMac.value),
+)
+
+const isShortcutPressed = ref(false)
+let pressTimer: ReturnType<typeof setTimeout> | undefined
+
+function playPressFeedback() {
+  isShortcutPressed.value = true
+  clearTimeout(pressTimer)
+  pressTimer = setTimeout(() => {
+    isShortcutPressed.value = false
+  }, 150)
+}
+
+function onShortcutKeydown(event: KeyboardEvent) {
+  if (props.disabled || props.loading || event.repeat || event.defaultPrevented) return
+  const keys = shortcutKeys.value
+  if (!matchesShortcut(event, keys, isMac.value)) return
+  // Don't steal typing from fields, or Enter/Space from a focused button or link
+  if (isKeyOwnedByTarget(keys, event.target)) return
+  const el = buttonRef.value?.$el
+  // Skip buttons that aren't rendered (v-show, closed dialogs, hidden tabs…)
+  if (!(el instanceof HTMLElement) || (el.checkVisibility && !el.checkVisibility())) return
+  event.preventDefault()
+  playPressFeedback()
+  // A real click: runs @click and, for type="submit", submits the surrounding form
+  el.click()
+}
+
+watch(
+  () => shortcutKeys.value.length > 0,
+  (enabled, _, onCleanup) => {
+    if (!enabled || typeof window === 'undefined') return
+    window.addEventListener('keydown', onShortcutKeydown)
+    onCleanup(() => window.removeEventListener('keydown', onShortcutKeydown))
+  },
+  { immediate: true },
+)
+
+onBeforeUnmount(() => clearTimeout(pressTimer))
 // #endregion
 
 const buttonClass = computed(() =>
