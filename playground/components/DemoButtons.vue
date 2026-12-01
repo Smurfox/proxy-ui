@@ -31,10 +31,46 @@
         </div>
       </div>
     </div>
+
+    <div>
+      <div
+        class="text-black/60 dark:text-white/50 text-xs font-semibold uppercase tracking-[0.1em] border-b border-white/[0.06] pb-2.5 mb-2"
+      >
+        Keyboard shortcuts
+      </div>
+      <div class="flex flex-wrap items-center gap-3">
+        <PUButton
+          v-for="item in shortcutButtons"
+          :key="item.label"
+          v-bind="item"
+          @click="lastAction = item.label"
+        />
+      </div>
+      <p class="mt-3 text-xs text-black/60 dark:text-white/50">
+        Try the shortcuts on your keyboard ·
+        <span class="font-semibold text-black dark:text-white">
+          {{ lastAction ? `Last action: ${lastAction}` : 'Nothing triggered yet' }}
+        </span>
+      </p>
+    </div>
   </PUCard>
 </template>
 
 <script setup lang="ts">
+import { ref } from 'vue'
+
+const lastAction = ref('')
+
+const shortcutButtons = [
+  { label: 'Search', shortcut: 'mod+k', variant: 'secondary', startIcon: 'lucide:search' },
+  { label: 'Save', shortcut: 'mod+s', color: 'primary' },
+  { label: 'New item', shortcut: 'n', variant: 'flat', color: 'success' },
+  { label: 'Delete', shortcut: 'mod+backspace', variant: 'outline', color: 'danger' },
+  { label: 'Cancel', shortcut: 'escape', variant: 'ghost' },
+  { label: 'Send', shortcut: 'enter', color: 'ios', size: 'lg', rounded: 'full' },
+  { label: 'Small', shortcut: 'shift+s', size: 'sm' },
+] as const
+
 type Section = {
   title: string
   items: { label?: string, props: Record<string, unknown> }[]

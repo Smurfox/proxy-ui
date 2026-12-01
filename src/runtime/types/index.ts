@@ -48,6 +48,8 @@ export interface ButtonProps {
   startIcon?: string
   endIcon?: string
   customClass?: string
+  shortcut?: KbdKeys
+  hideShortcut?: boolean
 }
 
 /**
