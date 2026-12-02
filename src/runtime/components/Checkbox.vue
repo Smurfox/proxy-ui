@@ -8,7 +8,7 @@
       :class="['dark:text-white', props.labelClass]"
     >{{ props.label }}</span>
     <div
-      class="border border-default flex items-center justify-center overflow-hidden shrink-0"
+      class="border border-border flex items-center justify-center overflow-hidden shrink-0"
       :class="[sizeClasses[props.size], roundedClasses[props.rounded]]"
     >
       <AnimatePresence>

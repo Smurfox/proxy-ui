@@ -66,9 +66,12 @@ ProxyUI is fully themable through CSS variables. There are two layers of tokens 
 | -------------------- | --------- | --------- | ------------------------------------------------------------------------------------------------------------------------------------ |
 | `--color-background` | `#f5f5f7` | `#08090c` | Page-level background (apply `bg-background` to your root layout). Sits underneath cards and surfaces.                                |
 | `--color-card`       | `#ffffff` | `#14171c` | `PUCard` bg, input `secondary` variant, `PUTable` body and mobile cards, popovers of `PUSelect` / `PUAutocomplete` / `PUDropdown`    |
-| `--color-default`    | `#eaecef` | `#242830` | Input `default` variant bg, `PUChip` / `PUAvatar` / `PUSkeleton` neutral fill, `PUTable` header + row hover, `border-default` on all surfaces |
+| `--color-default`    | `#eaecef` | `#242830` | Input `default` variant bg, `PUChip` / `PUAvatar` / `PUSkeleton` neutral fill, `PUTable` header + row hover                       |
+| `--color-border`     | `var(--color-default)` | `var(--color-default)` | Every border and divider: `PUCard`, `PUTable`, inputs, popovers of `PUSelect` / `PUAutocomplete` / `PUDropdown`, `PUCheckbox`, `outline` variants of `PUButton` / `PUChip` / `PUKbd` |
 
-The three tokens are layered from back to front: `background` (the page) → `card` (raised surfaces) → `default` (subtle fills inside cards). Components reference them via Tailwind utilities (`bg-background`, `bg-card`, `bg-default`, `border-default`, …) so overriding a variable retheme the whole library at once.
+The first three tokens are layered from back to front: `background` (the page) → `card` (raised surfaces) → `default` (subtle fills inside cards). `border` is the color of the lines drawn on top of them. Components reference them via Tailwind utilities (`bg-background`, `bg-card`, `bg-default`, `border-border`, …) so overriding a variable rethemes the whole library at once.
+
+> `--color-border` defaults to `--color-default`, so borders match the neutral fills unless you set it. Override it to change borders on their own without touching any fill (see [Customizing the look](#customizing-the-look)).
 
 ### Setting it up in your project
 
@@ -82,7 +85,7 @@ All tokens — brand colors and surface tokens — ship with sensible defaults i
 @import "@smurfox/proxy-ui/theme.css";
 ```
 
-That brings the `@theme` registration (so utilities like `bg-primary`, `bg-card`, `bg-default`, `border-default` get generated) plus the light/dark default values for surface tokens. Components work out of the box.
+That brings the `@theme` registration (so utilities like `bg-primary`, `bg-card`, `bg-default`, `border-border` get generated) plus the light/dark default values for surface tokens. Components work out of the box.
 
 Apply `bg-background` to your root layout so the page picks up the token:
 
@@ -96,7 +99,7 @@ Apply `bg-background` to your root layout so the page picks up the token:
 </template>
 ```
 
-> The `@import "@smurfox/proxy-ui/theme.css"` must live in the same file as `@import "tailwindcss"` so Tailwind processes the `@theme` block inside it. Loading it as a separate stylesheet (a `<link>`, a Vue `<style>`, etc.) sets the runtime values but does **not** register the design tokens, and the `bg-primary` / `bg-card` / `bg-default` / `border-default` utilities won't be generated.
+> The `@import "@smurfox/proxy-ui/theme.css"` must live in the same file as `@import "tailwindcss"` so Tailwind processes the `@theme` block inside it. Loading it as a separate stylesheet (a `<link>`, a Vue `<style>`, etc.) sets the runtime values but does **not** register the design tokens, and the `bg-primary` / `bg-card` / `bg-default` / `border-border` utilities won't be generated.
 
 ### Customizing the look
 
@@ -124,14 +127,18 @@ All defaults can be overridden **after** the `@import`. CSS cascade makes your d
   --color-background: #fafafa;  /* warmer page bg */
   --color-card: #ffffff;
   --color-default: #ececec;
+  --color-border: #e0e0e0;      /* optional: borders apart from fills */
 }
 
 .dark {
   --color-background: #050608;  /* deeper page bg */
   --color-card: #0d0f12;
   --color-default: #1c2027;
+  --color-border: #2a2f38;
 }
 ```
+
+> Set `--color-border` in both `:root` and `.dark`, like the other surface tokens. If you leave it out of `.dark`, dark mode falls back to `--color-default`.
 
 > The `@custom-variant dark` line is what makes the `dark:` Tailwind variant respond to a `.dark` class on a parent element (instead of `prefers-color-scheme`). All ProxyUI components assume this setup.
 
@@ -886,7 +893,7 @@ A flexible card component with customizable styling and borders.
 | ------------- | ---------------------------- | ----------- | --------------------------------- |
 | `variant`     | `'default' \| 'liquidGlass'` | `'default'` | Visual style of the card.         |
 | `customClass` | `string`                     | —           | Custom Tailwind classes to apply. |
-| `isBordered`  | `boolean`                    | `true`      | Adds a border to the card.        |
+| `isBordered`  | `boolean`                    | `true`      | Adds a border to the card, colored by `--color-border`. |
 
 **Examples**
 

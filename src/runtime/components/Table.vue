@@ -6,7 +6,7 @@
       :class="[
         roundedClasses[props.rounded],
         hasShadow ? 'pu-shadow-ios' : '',
-        isBordered ? 'border border-default' : '',
+        isBordered ? 'border border-border' : '',
       ]"
     >
       <table class="w-full text-sm text-left rtl:text-right table-fixed">
@@ -97,7 +97,7 @@
 
         <tfoot
           v-if="props.withPagination"
-          class="border-t border-default"
+          class="border-t border-border"
           :class="[props.isBodyColored ? props.bodyColor : '']"
         >
           <tr>
@@ -130,7 +130,7 @@
         v-for="item in items"
         :key="item.id"
         :data-row-id="item.id"
-        class="bg-card border border-default rounded-lg p-4 shadow-sm"
+        class="bg-card border border-border rounded-lg p-4 shadow-sm"
         :class="
           props.isSelectable
             ? 'cursor-pointer transition-all duration-150 hover:bg-default hover:shadow-md hover:-translate-y-0.5'

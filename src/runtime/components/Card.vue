@@ -6,7 +6,7 @@
       !hasShadow ? 'pu-shadow-ios' : '',
       !hasRounded ? 'rounded-2xl' : '',
       customClass,
-      isBordered ? 'border border-default' : '',
+      isBordered ? 'border border-border' : '',
     ]"
   >
     <slot />

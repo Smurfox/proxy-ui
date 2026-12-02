@@ -6,16 +6,21 @@
   --color-background: var(--color-background);
   --color-card: var(--color-card);
   --color-default: var(--color-default);
+  --color-border: var(--color-border);
 }
 
+/* --color-border follows --color-default unless overridden. It is re-declared in
+   .dark because custom properties inherit their already-resolved value. */
 :root {
   --color-background: #f5f5f7;
   --color-card: #ffffff;
   --color-default: #eaecef;
+  --color-border: var(--color-default);
 }
 
 .dark {
   --color-background: #08090c;
   --color-card: #14171c;
   --color-default: #242830;
+  --color-border: var(--color-default);
 }

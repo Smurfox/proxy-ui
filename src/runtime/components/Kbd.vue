@@ -85,7 +85,7 @@ const defaultColorClasses = {
 } as const
 
 const outlineColorClasses = {
-  default: 'border border-b-2 border-default text-black/70 dark:text-white/80',
+  default: 'border border-b-2 border-border text-black/70 dark:text-white/80',
   ios: 'border border-b-2 border-blue-500/50 text-blue-500',
   primary: 'border border-b-2 border-primary/50 text-primary',
   danger: 'border border-b-2 border-danger/50 text-danger',
