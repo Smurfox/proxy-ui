@@ -160,8 +160,8 @@ const roundedClasses = {
 } as const
 
 const variants = {
-  default: 'border border-default bg-default dark:text-white',
-  secondary: 'border border-default bg-card dark:text-white',
+  default: 'border border-border bg-default dark:text-white',
+  secondary: 'border border-border bg-card dark:text-white',
 } as const
 
 const errorVariants = {

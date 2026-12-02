@@ -96,7 +96,7 @@ const secondaryColorClasses = {
 } as const
 
 const outlineColorClasses = {
-  default: 'border-2 border-default/80 text-black dark:text-white',
+  default: 'border-2 border-border/80 text-black dark:text-white',
   ios: 'border border-blue-500 text-blue-500',
   primary: 'border border-primary text-primary',
   danger: 'border border-danger text-danger',

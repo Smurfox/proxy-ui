@@ -183,7 +183,7 @@ const secondaryColorClasses = {
 
 const outlineColorClasses = {
   default:
-    'border-2 border-default/80 text-black dark:text-white hover:bg-default/80',
+    'border-2 border-border/80 text-black dark:text-white hover:bg-default/80',
   ios: 'border border-blue-500 text-blue-500 hover:bg-blue-500/15 dark:hover:bg-blue-500/25',
   primary:
     'border border-primary text-primary hover:bg-primary/15 dark:hover:bg-primary/25',

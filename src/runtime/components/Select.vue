@@ -71,7 +71,7 @@
             :initial="{ scale: 0.96, opacity: 0, y: dropdownMotionOffset }"
             :animate="{ scale: 1, opacity: 1, y: 0 }"
             :exit="{ scale: 0.96, opacity: 0, y: dropdownMotionOffset }"
-            class="fixed p-2 max-h-56 overflow-y-auto border border-default rounded-xl shadow-xl bg-card text-black dark:text-white"
+            class="fixed p-2 max-h-56 overflow-y-auto border border-border rounded-xl shadow-xl bg-card text-black dark:text-white"
             :class="[
               { dark: isDarkMode },
               dropdownPlacement === 'top' ? 'origin-bottom' : 'origin-top',
@@ -159,9 +159,9 @@ const roundedVariants = {
 
 const variants = {
   default:
-    'border border-default bg-default dark:text-white enabled:hover:brightness-95 dark:enabled:hover:brightness-110 focus:ring-2 focus:ring-primary focus:outline-none',
+    'border border-border bg-default dark:text-white enabled:hover:brightness-95 dark:enabled:hover:brightness-110 focus:ring-2 focus:ring-primary focus:outline-none',
   secondary:
-    'border border-default bg-card enabled:hover:bg-default dark:text-white focus:bg-card focus:ring-2 focus:ring-primary focus:outline-none',
+    'border border-border bg-card enabled:hover:bg-default dark:text-white focus:bg-card focus:ring-2 focus:ring-primary focus:outline-none',
 } as const
 
 const errorVariants = {
