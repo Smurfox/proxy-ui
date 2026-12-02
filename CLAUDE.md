@@ -52,6 +52,8 @@ Class strings are kept as `as const` maps keyed by the prop value (e.g. `rounded
 
 The component palette is driven by Tailwind v4 CSS variables (`--color-primary`, `--color-success`, `--color-warning`, `--color-danger`). Components reference them as `bg-primary`, `text-danger`, etc. Defaults are documented in [README.md](README.md); consumers override them via `@theme { ... }` in their CSS.
 
+Neutral surfaces use the tokens in [src/runtime/assets/theme.css](src/runtime/assets/theme.css): `bg-background`, `bg-card`, `bg-default` for fills and `border-border` (`--color-border`) for every border and divider. Never use `border-default` for borders: `--color-border` is a separate token so consumers can restyle borders without touching fills.
+
 Dark mode is handled with Tailwind's `dark:` variant — every component must specify both light and dark classes.
 
 ### Peer dependencies
