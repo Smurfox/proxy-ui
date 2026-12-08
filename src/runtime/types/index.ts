@@ -162,6 +162,7 @@ export interface CheckboxProps {
   labelClass?: string
   size?: CheckboxSize
   rounded?: CheckboxRounded
+  icon?: string
 }
 
 export type InputVariant = 'default' | 'secondary'

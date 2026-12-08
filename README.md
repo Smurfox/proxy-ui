@@ -497,6 +497,7 @@ An animated checkbox powered by `motion-v` — the filled box and check mark pop
 | `labelClass`    | `string`                                            | `'text-sm'` | Custom classes for the label.                                          |
 | `size`          | `'sm' \| 'md' \| 'lg'`                              | `'md'`      | Box size. The check icon scales along with it.                         |
 | `rounded`       | `'none' \| 'sm' \| 'md' \| 'lg' \| 'xl' \| 'full'`  | `'md'`      | Border radius. `full` gives it a radio-button look.                    |
+| `icon`          | `string`                                            | `'ic:round-check'` | Iconify name of the mark shown when checked, e.g. a dash for a partially selected "select all". |
 
 **Events**
 
@@ -519,6 +520,13 @@ An animated checkbox powered by `motion-v` — the filled box and check mark pop
 
 <!-- Round, radio-button look -->
 <PUCheckbox v-model="enabled" label="Enabled" rounded="full" />
+
+<!-- Custom icon: a dash while only some rows are selected -->
+<PUCheckbox
+  :model-value="someSelected || allSelected"
+  :icon="allSelected ? 'ic:round-check' : 'ic:round-remove'"
+  @update:model-value="toggleAll"
+/>
 
 <!-- Without label -->
 <PUCheckbox v-model="standalone" />
