@@ -1383,6 +1383,7 @@ A responsive data table that renders as a normal `<table>` on `md+` viewports an
 | Slot            | Scope                                  | Description                                                                  |
 | --------------- | -------------------------------------- | ---------------------------------------------------------------------------- |
 | `cell-{id}`     | `{ item, value }`                      | Customize the cell for the column with `id` = `{id}`. Falls back to `value`. |
+| `header-{id}`   | `{ column }`                           | Customize the header cell for the column with `id` = `{id}` (e.g. a select-all checkbox). Falls back to `column.name`. Desktop table only; mobile cards keep the name. |
 | `mobile-card`   | `{ item, columns }`                    | Replace the default mobile card layout for an entire row.                    |
 
 **Examples**

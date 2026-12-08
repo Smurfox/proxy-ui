@@ -71,6 +71,36 @@
       </PUTable>
     </div>
 
+    <!-- Custom header cell -->
+    <div class="w-full max-w-5xl mx-auto flex flex-col gap-3">
+      <h1 class="font-semibold text-lg dark:text-white">
+        Custom Header Cell
+      </h1>
+      <p class="text-sm text-gray-600 dark:text-gray-400">
+        Use the <code>header-{id}</code> slot to render something other than
+        the column name, like a select-all checkbox.
+      </p>
+      <PUTable
+        :items="itemsCustom"
+        :columns="columnsWithSelect"
+        rounded="2xl"
+        is-bordered
+      >
+        <template #header-select>
+          <PUCheckbox
+            :model-value="allCustomSelected"
+            @update:model-value="toggleAllCustom"
+          />
+        </template>
+        <template #cell-select="{ item }">
+          <PUCheckbox
+            :model-value="selectedCustomIds.includes(item.id)"
+            @update:model-value="toggleCustom(item.id)"
+          />
+        </template>
+      </PUTable>
+    </div>
+
     <!-- Table with items selection -->
     <div class="w-full max-w-5xl mx-auto flex flex-col gap-3">
       <h1 class="font-semibold text-lg dark:text-white">
@@ -290,6 +320,25 @@ const itemsCustom = [
     total: '$150.00',
   },
 ]
+
+const columnsWithSelect = [
+  { name: '', id: 'select', width: '8%' },
+  ...columnsCustom.filter(column => column.id !== 'actions'),
+]
+const selectedCustomIds = ref<number[]>([])
+const allCustomSelected = computed(
+  () => selectedCustomIds.value.length === itemsCustom.length,
+)
+
+function toggleCustom(id: number) {
+  selectedCustomIds.value = selectedCustomIds.value.includes(id)
+    ? selectedCustomIds.value.filter(selectedId => selectedId !== id)
+    : [...selectedCustomIds.value, id]
+}
+
+function toggleAllCustom(checked: boolean) {
+  selectedCustomIds.value = checked ? itemsCustom.map(item => item.id) : []
+}
 
 const paginatedItemsCustom = Array.from({ length: 50 }, (_, index) => {
   const id = index + 1

@@ -22,6 +22,7 @@
     <button
       v-for="tab in tabs"
       :key="tab.value"
+      type="button"
       :data-tab="tab.value"
       class="relative flex items-center"
       :disabled="isDisabled(tab)"
