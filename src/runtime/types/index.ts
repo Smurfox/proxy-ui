@@ -349,6 +349,7 @@ export interface TableProps {
   rounded?: TableRounded
   isBordered?: boolean
   isSelectable?: boolean
+  scrollable?: boolean
   headerColor?: string
   isBodyColored?: boolean
   bodyColor?: string

@@ -1,16 +1,27 @@
 <template>
-  <div class="relative w-full">
+  <div
+    class="relative w-full"
+    :class="props.scrollable ? 'flex flex-col min-h-0' : ''"
+  >
     <!-- Vista de tabla para pantallas medianas y grandes -->
     <div
-      class="hidden md:block overflow-clip"
+      class="hidden md:block"
       :class="[
         roundedClasses[props.rounded],
         hasShadow ? 'pu-shadow-ios' : '',
         isBordered ? 'border border-border' : '',
+        props.scrollable ? scrollableClasses : 'overflow-clip',
       ]"
+      :style="
+        props.scrollable
+          ? { '--pu-table-radius': roundedRadius[props.rounded] }
+          : undefined
+      "
     >
       <table class="w-full text-sm text-left rtl:text-right table-fixed">
-        <thead :class="props.headerColor">
+        <thead
+          :class="[props.headerColor, props.scrollable ? 'sticky top-0 z-10' : '']"
+        >
           <tr>
             <th
               v-for="(column, index) in props.columns"
@@ -103,7 +114,14 @@
         <tfoot
           v-if="props.withPagination"
           class="border-t border-border"
-          :class="[props.isBodyColored ? props.bodyColor : '']"
+          :class="[
+            props.isBodyColored
+              ? props.bodyColor
+              : props.scrollable
+                ? 'bg-card'
+                : '',
+            props.scrollable ? 'sticky bottom-0 z-10' : '',
+          ]"
         >
           <tr>
             <td
@@ -130,7 +148,10 @@
     </div>
 
     <!-- Vista de tarjetas para dispositivos móviles -->
-    <div class="block md:hidden space-y-4 p-1">
+    <div
+      class="block md:hidden space-y-4 p-1"
+      :class="props.scrollable ? 'min-h-0 overflow-y-auto' : ''"
+    >
       <div
         v-for="item in items"
         :key="item.id"
@@ -236,6 +257,23 @@ const roundedClasses = {
   'full': 'rounded-full',
 } as const
 
+// With `scrollable`, the scrollbar track is inset by the corner radius so it
+// doesn't run over the rounded border at the top and bottom corners.
+const roundedRadius = {
+  'none': '0px',
+  'xs': '0.125rem',
+  'sm': '0.25rem',
+  'md': '0.375rem',
+  'lg': '0.5rem',
+  'xl': '0.75rem',
+  '2xl': '1rem',
+  '3xl': '1.5rem',
+  'full': '1.5rem',
+} as const
+
+const scrollableClasses
+  = 'min-h-0 overflow-y-auto overflow-x-hidden [&::-webkit-scrollbar-track]:mt-(--pu-table-radius) [&::-webkit-scrollbar-track]:mb-(--pu-table-radius)'
+
 const roundedStartClasses = {
   'none': 'rounded-s-none',
   'xs': 'rounded-s-xs',
@@ -297,6 +335,7 @@ const props = withDefaults(
     rounded?: keyof typeof roundedClasses
     isBordered?: boolean
     isSelectable?: boolean
+    scrollable?: boolean
     headerColor?: string
     isBodyColored?: boolean
     bodyColor?: string
@@ -322,6 +361,7 @@ const props = withDefaults(
     rounded: 'lg',
     isBordered: false,
     isSelectable: false,
+    scrollable: false,
     headerColor: 'bg-default text-gray-600 dark:text-white/70',
     isBodyColored: false,
     bodyColor: 'bg-card',
