@@ -497,6 +497,7 @@ An animated checkbox powered by `motion-v` — the filled box and check mark pop
 | `labelClass`    | `string`                                            | `'text-sm'` | Custom classes for the label.                                          |
 | `size`          | `'sm' \| 'md' \| 'lg'`                              | `'md'`      | Box size. The check icon scales along with it.                         |
 | `rounded`       | `'none' \| 'sm' \| 'md' \| 'lg' \| 'xl' \| 'full'`  | `'md'`      | Border radius. `full` gives it a radio-button look.                    |
+| `icon`          | `string`                                            | `'ic:round-check'` | Iconify name of the mark shown when checked, e.g. a dash for a partially selected "select all". |
 
 **Events**
 
@@ -519,6 +520,13 @@ An animated checkbox powered by `motion-v` — the filled box and check mark pop
 
 <!-- Round, radio-button look -->
 <PUCheckbox v-model="enabled" label="Enabled" rounded="full" />
+
+<!-- Custom icon: a dash while only some rows are selected -->
+<PUCheckbox
+  :model-value="someSelected || allSelected"
+  :icon="allSelected ? 'ic:round-check' : 'ic:round-remove'"
+  @update:model-value="toggleAll"
+/>
 
 <!-- Without label -->
 <PUCheckbox v-model="standalone" />
@@ -1354,6 +1362,7 @@ A responsive data table that renders as a normal `<table>` on `md+` viewports an
 | `isBodyColored`        | `boolean`                                                                    | `false`                                                                                  | When `true`, applies `bodyColor` to `<tbody>`. Leave `false` to let the parent paint the bg.|
 | `bodyColor`            | `string`                                                                     | `'bg-card'`                                                                              | Tailwind classes applied to `<tbody>` (only when `isBodyColored` is `true`). Uses the `--color-card` surface token by default. |
 | `hasShadow`            | `boolean`                                                                    | `true`                                                                                   | Adds an iOS-style outer shadow to the table container.                                      |
+| `scrollable`           | `boolean`                                                                    | `false`                                                                                  | The rows scroll inside the table's own (rounded) container while the header, and the pagination footer if any, stay in place. The table needs a bounded height: a `max-h-*` class on `PUTable`, or a flex column parent with `min-h-0`. On mobile the card list scrolls within the same height. |
 | `emptyStateTitle`      | `string`                                                                     | `'No results found'`                                                                     | Heading shown when `items` is empty.                                                        |
 | `emptyStateDescription`| `string`                                                                     | `'Try adjusting your search or filter to find what you\'re looking for.'`                | Sub-text shown under the empty-state title.                                                 |
 | `showEmptyAnimation`   | `boolean`                                                                    | `true`                                                                                   | Renders a bundled Lottie above the empty-state text. Set to `false` to hide it.             |

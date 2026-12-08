@@ -162,6 +162,7 @@ export interface CheckboxProps {
   labelClass?: string
   size?: CheckboxSize
   rounded?: CheckboxRounded
+  icon?: string
 }
 
 export type InputVariant = 'default' | 'secondary'
@@ -348,6 +349,7 @@ export interface TableProps {
   rounded?: TableRounded
   isBordered?: boolean
   isSelectable?: boolean
+  scrollable?: boolean
   headerColor?: string
   isBodyColored?: boolean
   bodyColor?: string

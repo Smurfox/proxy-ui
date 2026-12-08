@@ -8,7 +8,7 @@
       :class="['dark:text-white', props.labelClass]"
     >{{ props.label }}</span>
     <div
-      class="border border-border flex items-center justify-center overflow-hidden shrink-0"
+      class="border border-border bg-card flex items-center justify-center overflow-hidden shrink-0"
       :class="[sizeClasses[props.size], roundedClasses[props.rounded]]"
     >
       <AnimatePresence>
@@ -22,7 +22,7 @@
           :class="roundedClasses[props.rounded]"
         >
           <Icon
-            name="ic:round-check"
+            :name="props.icon"
             class="text-white"
             :class="checkSizeClasses[props.size]"
           />
@@ -69,6 +69,7 @@ const props = withDefaults(
     rounded?: CheckboxRounded
     labelPosition?: CheckboxLabelPosition
     labelClass?: string
+    icon?: string
   }>(),
   {
     modelValue: false,
@@ -76,6 +77,7 @@ const props = withDefaults(
     rounded: 'md',
     labelPosition: 'right',
     labelClass: 'text-sm',
+    icon: 'ic:round-check',
   },
 )
 

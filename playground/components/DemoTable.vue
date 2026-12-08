@@ -101,6 +101,39 @@
       </PUTable>
     </div>
 
+    <!-- Scrollable -->
+    <div class="w-full max-w-5xl mx-auto flex flex-col gap-3">
+      <h1 class="font-semibold text-lg dark:text-white">
+        Scrollable
+      </h1>
+      <p class="text-sm text-gray-600 dark:text-gray-400">
+        Set <code>scrollable</code> and bound the height (here
+        <code>max-h-80</code>): the rows scroll inside the table and the header
+        stays in place.
+      </p>
+      <PUTable
+        class="max-h-80"
+        :items="paginatedItemsCustom"
+        :columns="columnsWithSelect"
+        rounded="3xl"
+        is-bordered
+        scrollable
+      >
+        <template #header-select>
+          <PUCheckbox
+            :model-value="allPaginatedSelected"
+            @update:model-value="toggleAllPaginated"
+          />
+        </template>
+        <template #cell-select="{ item }">
+          <PUCheckbox
+            :model-value="selectedPaginatedIds.includes(item.id)"
+            @update:model-value="togglePaginated(item.id)"
+          />
+        </template>
+      </PUTable>
+    </div>
+
     <!-- Table with items selection -->
     <div class="w-full max-w-5xl mx-auto flex flex-col gap-3">
       <h1 class="font-semibold text-lg dark:text-white">
@@ -351,6 +384,23 @@ const paginatedItemsCustom = Array.from({ length: 50 }, (_, index) => {
     total: `$${(95 + id * 12).toFixed(2)}`,
   }
 })
+
+const selectedPaginatedIds = ref<number[]>([])
+const allPaginatedSelected = computed(
+  () => selectedPaginatedIds.value.length === paginatedItemsCustom.length,
+)
+
+function togglePaginated(id: number) {
+  selectedPaginatedIds.value = selectedPaginatedIds.value.includes(id)
+    ? selectedPaginatedIds.value.filter(selectedId => selectedId !== id)
+    : [...selectedPaginatedIds.value, id]
+}
+
+function toggleAllPaginated(checked: boolean) {
+  selectedPaginatedIds.value = checked
+    ? paginatedItemsCustom.map(item => item.id)
+    : []
+}
 
 const currentPage = ref(1)
 const itemsPerPage = ref(5)
