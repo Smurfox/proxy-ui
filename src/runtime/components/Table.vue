@@ -31,7 +31,12 @@
                   : '',
               ]"
             >
-              {{ column.name }}
+              <slot
+                :name="`header-${column.id}`"
+                :column="column"
+              >
+                {{ column.name }}
+              </slot>
             </th>
           </tr>
         </thead>
