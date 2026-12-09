@@ -500,12 +500,13 @@ An animated checkbox powered by `motion-v` — the filled box and check mark pop
 | `icon`          | `string`                                            | `'ic:round-check'` | Iconify name of the mark shown when checked, e.g. a dash for a partially selected "select all". |
 | `color`         | `'default' \| 'ios' \| 'primary' \| 'danger' \| 'success' \| 'warning' \| 'custom'` | `'default'` | Fill and mark color of the checked box. `default` is the original blue; the rest follow `PUButton`'s palette. |
 | `customClass`   | `string`                                            | —           | Extra Tailwind classes for the checked fill, merged with `tailwind-merge` so they win on conflicts. Used alone with `color="custom"` to define the fill entirely (e.g. `bg-purple-600 text-white`). |
+| `disabled`      | `boolean`                                           | `false`     | Keeps the current state and ignores clicks. Dims the checkbox and shows a `not-allowed` cursor, like the other disabled inputs. |
 
 **Events**
 
 | Event               | Payload   | Description                     |
 | ------------------- | --------- | ------------------------------- |
-| `update:modelValue` | `boolean` | Emitted when the state toggles. |
+| `update:modelValue` | `boolean` | Emitted when the state toggles. Not emitted while `disabled`. |
 
 **Examples**
 
@@ -534,6 +535,9 @@ An animated checkbox powered by `motion-v` — the filled box and check mark pop
   :icon="allSelected ? 'ic:round-check' : 'ic:round-remove'"
   @update:model-value="toggleAll"
 />
+
+<!-- Disabled: checked by a rule the user can't override -->
+<PUCheckbox :model-value="true" label="Required by your plan" disabled />
 
 <!-- Without label -->
 <PUCheckbox v-model="standalone" />

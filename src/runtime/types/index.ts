@@ -173,6 +173,7 @@ export interface CheckboxProps {
   icon?: string
   color?: CheckboxColor
   customClass?: string
+  disabled?: boolean
 }
 
 export type InputVariant = 'default' | 'secondary'

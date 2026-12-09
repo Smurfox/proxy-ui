@@ -1,6 +1,8 @@
 <template>
   <div
-    class="flex items-center gap-2 cursor-pointer select-none"
+    class="flex items-center gap-2 select-none"
+    :class="props.disabled ? 'opacity-70 cursor-not-allowed' : 'cursor-pointer'"
+    :aria-disabled="props.disabled || undefined"
     @click="toggle"
   >
     <span
@@ -88,6 +90,7 @@ const props = withDefaults(
     icon?: string
     color?: CheckboxColor
     customClass?: string
+    disabled?: boolean
   }>(),
   {
     modelValue: false,
@@ -98,6 +101,7 @@ const props = withDefaults(
     icon: 'ic:round-check',
     color: 'default',
     customClass: undefined,
+    disabled: false,
   },
 )
 
@@ -115,6 +119,7 @@ const emit = defineEmits<{
 }>()
 
 function toggle() {
+  if (props.disabled) return
   emit('update:modelValue', !props.modelValue)
 }
 </script>
