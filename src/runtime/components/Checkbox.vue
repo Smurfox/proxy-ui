@@ -18,12 +18,10 @@
           :animate="{ scale: 1, opacity: 1 }"
           :exit="{ scale: 0, opacity: 0 }"
           :transition="{ duration: 0.2, ease: 'easeInOut' }"
-          class="w-full h-full flex items-center justify-center bg-blue-600"
-          :class="roundedClasses[props.rounded]"
+          :class="fillClass"
         >
           <Icon
             :name="props.icon"
-            class="text-white"
             :class="checkSizeClasses[props.size]"
           />
         </motion.div>
@@ -37,8 +35,15 @@
 </template>
 
 <script setup lang="ts">
+import { computed } from 'vue'
 import { AnimatePresence, motion } from 'motion-v'
-import type { CheckboxLabelPosition, CheckboxRounded, CheckboxSize } from '../types'
+import { twMerge } from 'tailwind-merge'
+import type {
+  CheckboxColor,
+  CheckboxLabelPosition,
+  CheckboxRounded,
+  CheckboxSize,
+} from '../types'
 
 const sizeClasses = {
   sm: 'w-4 h-4 min-w-4 min-h-4',
@@ -61,6 +66,17 @@ const roundedClasses = {
   full: 'rounded-full',
 } as const
 
+// Fill and check color of the checked box. `default` keeps the original blue
+// so existing checkboxes don't change; the rest follow PUButton's palette.
+const colorClasses = {
+  default: 'bg-blue-600 text-white',
+  ios: 'bg-blue-500 text-white',
+  primary: 'bg-primary text-white',
+  danger: 'bg-danger text-black',
+  success: 'bg-success text-black',
+  warning: 'bg-warning text-black',
+} as const
+
 const props = withDefaults(
   defineProps<{
     label?: string
@@ -70,6 +86,8 @@ const props = withDefaults(
     labelPosition?: CheckboxLabelPosition
     labelClass?: string
     icon?: string
+    color?: CheckboxColor
+    customClass?: string
   }>(),
   {
     modelValue: false,
@@ -78,7 +96,18 @@ const props = withDefaults(
     labelPosition: 'right',
     labelClass: 'text-sm',
     icon: 'ic:round-check',
+    color: 'default',
+    customClass: undefined,
   },
+)
+
+const fillClass = computed(() =>
+  twMerge(
+    'w-full h-full flex items-center justify-center',
+    roundedClasses[props.rounded],
+    props.color === 'custom' ? '' : colorClasses[props.color],
+    props.customClass,
+  ),
 )
 
 const emit = defineEmits<{

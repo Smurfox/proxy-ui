@@ -154,6 +154,14 @@ export type AvatarRounded = 'none' | 'sm' | 'md' | 'lg' | 'xl' | '2xl' | 'full'
 export type CheckboxSize = 'sm' | 'md' | 'lg'
 export type CheckboxRounded = 'none' | 'sm' | 'md' | 'lg' | 'xl' | 'full'
 export type CheckboxLabelPosition = 'left' | 'right'
+export type CheckboxColor
+  = | 'default'
+    | 'ios'
+    | 'primary'
+    | 'danger'
+    | 'success'
+    | 'warning'
+    | 'custom'
 
 export interface CheckboxProps {
   modelValue?: boolean
@@ -163,6 +171,8 @@ export interface CheckboxProps {
   size?: CheckboxSize
   rounded?: CheckboxRounded
   icon?: string
+  color?: CheckboxColor
+  customClass?: string
 }
 
 export type InputVariant = 'default' | 'secondary'

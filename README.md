@@ -498,6 +498,8 @@ An animated checkbox powered by `motion-v` — the filled box and check mark pop
 | `size`          | `'sm' \| 'md' \| 'lg'`                              | `'md'`      | Box size. The check icon scales along with it.                         |
 | `rounded`       | `'none' \| 'sm' \| 'md' \| 'lg' \| 'xl' \| 'full'`  | `'md'`      | Border radius. `full` gives it a radio-button look.                    |
 | `icon`          | `string`                                            | `'ic:round-check'` | Iconify name of the mark shown when checked, e.g. a dash for a partially selected "select all". |
+| `color`         | `'default' \| 'ios' \| 'primary' \| 'danger' \| 'success' \| 'warning' \| 'custom'` | `'default'` | Fill and mark color of the checked box. `default` is the original blue; the rest follow `PUButton`'s palette. |
+| `customClass`   | `string`                                            | —           | Extra Tailwind classes for the checked fill, merged with `tailwind-merge` so they win on conflicts. Used alone with `color="custom"` to define the fill entirely (e.g. `bg-purple-600 text-white`). |
 
 **Events**
 
@@ -520,6 +522,11 @@ An animated checkbox powered by `motion-v` — the filled box and check mark pop
 
 <!-- Round, radio-button look -->
 <PUCheckbox v-model="enabled" label="Enabled" rounded="full" />
+
+<!-- Colors -->
+<PUCheckbox v-model="checked" label="Primary" color="primary" />
+<PUCheckbox v-model="checked" label="Success" color="success" />
+<PUCheckbox v-model="checked" label="Custom" color="custom" custom-class="bg-purple-600 text-white" />
 
 <!-- Custom icon: a dash while only some rows are selected -->
 <PUCheckbox

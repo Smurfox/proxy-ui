@@ -98,6 +98,28 @@
     </div>
     <div class="w-200 mx-auto flex flex-col gap-3">
       <h1 class="font-semibold text-lg">
+        Colors
+      </h1>
+      <div
+        class="border border-gray-300 flex flex-col gap-4 p-9 w-full rounded-xl"
+      >
+        <PUCheckbox
+          v-for="color in checkboxColors"
+          :key="color"
+          v-model="colorsChecked"
+          :label="color"
+          :color="color"
+        />
+        <PUCheckbox
+          v-model="colorsChecked"
+          label="custom"
+          color="custom"
+          custom-class="bg-purple-600 text-white"
+        />
+      </div>
+    </div>
+    <div class="w-200 mx-auto flex flex-col gap-3">
+      <h1 class="font-semibold text-lg">
         Custom Icon
       </h1>
       <div
@@ -138,6 +160,15 @@ const acceptTerms = ref(false)
 const newsletter = ref(true)
 const standalone = ref(false)
 const customIcon = ref(true)
+const colorsChecked = ref(true)
+const checkboxColors = [
+  'default',
+  'ios',
+  'primary',
+  'danger',
+  'success',
+  'warning',
+] as const
 
 const sizeSm = ref(true)
 const sizeMd = ref(true)
