@@ -139,6 +139,28 @@
     </div>
     <div class="w-200 mx-auto flex flex-col gap-3">
       <h1 class="font-semibold text-lg">
+        Disabled
+      </h1>
+      <p class="text-sm text-gray-600 dark:text-gray-400 -mt-2">
+        A disabled checkbox keeps its state and ignores clicks.
+      </p>
+      <div
+        class="border border-gray-300 flex flex-col gap-4 p-9 w-full rounded-xl"
+      >
+        <PUCheckbox
+          :model-value="true"
+          label="Checked and disabled"
+          disabled
+        />
+        <PUCheckbox
+          :model-value="false"
+          label="Unchecked and disabled"
+          disabled
+        />
+      </div>
+    </div>
+    <div class="w-200 mx-auto flex flex-col gap-3">
+      <h1 class="font-semibold text-lg">
         Without Label
       </h1>
       <div
