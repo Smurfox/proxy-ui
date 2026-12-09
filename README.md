@@ -498,6 +498,8 @@ An animated checkbox powered by `motion-v` — the filled box and check mark pop
 | `size`          | `'sm' \| 'md' \| 'lg'`                              | `'md'`      | Box size. The check icon scales along with it.                         |
 | `rounded`       | `'none' \| 'sm' \| 'md' \| 'lg' \| 'xl' \| 'full'`  | `'md'`      | Border radius. `full` gives it a radio-button look.                    |
 | `icon`          | `string`                                            | `'ic:round-check'` | Iconify name of the mark shown when checked, e.g. a dash for a partially selected "select all". |
+| `color`         | `'default' \| 'ios' \| 'primary' \| 'danger' \| 'success' \| 'warning' \| 'custom'` | `'default'` | Fill and mark color of the checked box. `default` is the original blue; the rest follow `PUButton`'s palette. |
+| `customClass`   | `string`                                            | —           | Extra Tailwind classes for the checked fill, merged with `tailwind-merge` so they win on conflicts. Used alone with `color="custom"` to define the fill entirely (e.g. `bg-purple-600 text-white`). |
 
 **Events**
 
@@ -520,6 +522,11 @@ An animated checkbox powered by `motion-v` — the filled box and check mark pop
 
 <!-- Round, radio-button look -->
 <PUCheckbox v-model="enabled" label="Enabled" rounded="full" />
+
+<!-- Colors -->
+<PUCheckbox v-model="checked" label="Primary" color="primary" />
+<PUCheckbox v-model="checked" label="Success" color="success" />
+<PUCheckbox v-model="checked" label="Custom" color="custom" custom-class="bg-purple-600 text-white" />
 
 <!-- Custom icon: a dash while only some rows are selected -->
 <PUCheckbox
@@ -1363,6 +1370,8 @@ A responsive data table that renders as a normal `<table>` on `md+` viewports an
 | `bodyColor`            | `string`                                                                     | `'bg-card'`                                                                              | Tailwind classes applied to `<tbody>` (only when `isBodyColored` is `true`). Uses the `--color-card` surface token by default. |
 | `hasShadow`            | `boolean`                                                                    | `true`                                                                                   | Adds an iOS-style outer shadow to the table container.                                      |
 | `scrollable`           | `boolean`                                                                    | `false`                                                                                  | The rows scroll inside the table's own (rounded) container while the header, and the pagination footer if any, stay in place. The table needs a bounded height: a `max-h-*` class on `PUTable`, or a flex column parent with `min-h-0`. On mobile the card list scrolls within the same height. |
+| `loading`              | `boolean`                                                                    | `false`                                                                                  | Replaces the rows (or the mobile cards) with `PUSkeleton` placeholders and hides the empty state. Existing `items` are hidden too, so a refetch also shows the placeholders. |
+| `loadingRows`          | `number`                                                                     | `5`                                                                                      | How many placeholder rows are shown while `loading` is `true`.                              |
 | `emptyStateTitle`      | `string`                                                                     | `'No results found'`                                                                     | Heading shown when `items` is empty.                                                        |
 | `emptyStateDescription`| `string`                                                                     | `'Try adjusting your search or filter to find what you\'re looking for.'`                | Sub-text shown under the empty-state title.                                                 |
 | `showEmptyAnimation`   | `boolean`                                                                    | `true`                                                                                   | Renders a bundled Lottie above the empty-state text. Set to `false` to hide it.             |
@@ -1422,9 +1431,14 @@ A responsive data table that renders as a normal `<table>` on `md+` viewports an
     is-selectable
     @row-click="onRowClick"
   />
+
+  <!-- Skeleton rows while the items are being fetched -->
+  <PUTable :columns="columns" :items="items" :loading="isLoading" :loading-rows="3" />
 </template>
 
 <script setup>
+const isLoading = ref(true);
+
 const columns = [
   { name: "Name", id: "name", width: "40%" },
   { name: "Status", id: "status", width: "30%" },

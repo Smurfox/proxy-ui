@@ -134,6 +134,34 @@
       </PUTable>
     </div>
 
+    <!-- Loading -->
+    <div class="w-full max-w-5xl mx-auto flex flex-col gap-3">
+      <h1 class="font-semibold text-lg dark:text-white">
+        Loading
+      </h1>
+      <p class="text-sm text-gray-600 dark:text-gray-400">
+        Set <code>loading</code> while the items are being fetched: the rows
+        are replaced by skeleton placeholders (<code>loading-rows</code>, 5 by
+        default) and the empty state is not shown.
+      </p>
+      <div>
+        <PUButton
+          :label="isTableLoading ? 'Stop loading' : 'Start loading'"
+          rounded="xl"
+          @click="isTableLoading = !isTableLoading"
+        />
+      </div>
+      <PUTable
+        :items="itemsCustom"
+        :columns="columnsCustom"
+        :loading="isTableLoading"
+        :loading-rows="3"
+        rounded="2xl"
+        is-bordered
+        is-body-colored
+      />
+    </div>
+
     <!-- Table with items selection -->
     <div class="w-full max-w-5xl mx-auto flex flex-col gap-3">
       <h1 class="font-semibold text-lg dark:text-white">
@@ -401,6 +429,8 @@ function toggleAllPaginated(checked: boolean) {
     ? paginatedItemsCustom.map(item => item.id)
     : []
 }
+
+const isTableLoading = ref(true)
 
 const currentPage = ref(1)
 const itemsPerPage = ref(5)
