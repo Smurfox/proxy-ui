@@ -2,6 +2,7 @@
   <div
     class="relative w-full"
     :class="props.scrollable ? 'flex flex-col min-h-0' : ''"
+    :aria-busy="props.loading || undefined"
   >
     <!-- Vista de tabla para pantallas medianas y grandes -->
     <div
@@ -53,7 +54,29 @@
         </thead>
 
         <tbody :class="[props.isBodyColored ? props.bodyColor : '']">
-          <template v-if="items.length > 0">
+          <template v-if="props.loading">
+            <tr
+              v-for="row in props.loadingRows"
+              :key="`skeleton-${row}`"
+              aria-hidden="true"
+            >
+              <td
+                v-for="column in columns"
+                :key="column.id"
+                :style="{ width: column.width || 'auto' }"
+                class="px-4"
+                :class="sizes[props.itemsSize]"
+              >
+                <Skeleton
+                  variant="text"
+                  height="h-4"
+                  width="w-3/4"
+                />
+              </td>
+            </tr>
+          </template>
+
+          <template v-else-if="items.length > 0">
             <tr
               v-for="item in items"
               :key="item.id"
@@ -152,52 +175,80 @@
       class="block md:hidden space-y-4 p-1"
       :class="props.scrollable ? 'min-h-0 overflow-y-auto' : ''"
     >
-      <div
-        v-for="item in items"
-        :key="item.id"
-        :data-row-id="item.id"
-        class="bg-card border border-border rounded-lg p-4 shadow-sm"
-        :class="
-          props.isSelectable
-            ? 'cursor-pointer transition-all duration-150 hover:bg-default hover:shadow-md hover:-translate-y-0.5'
-            : ''
-        "
-        @click="onRowClick"
-      >
-        <slot
-          name="mobile-card"
-          :item="item"
-          :columns="columns"
+      <template v-if="props.loading">
+        <div
+          v-for="row in props.loadingRows"
+          :key="`skeleton-${row}`"
+          class="bg-card border border-border rounded-lg p-4 shadow-sm space-y-2"
+          aria-hidden="true"
         >
-          <!-- Contenido por defecto si no se proporciona slot personalizado -->
-          <div class="space-y-2">
-            <div
-              v-for="column in columns"
-              :key="column.id"
-              class="flex justify-between items-center"
-            >
-              <span
-                class="text-xs font-medium text-gray-500 dark:text-gray-400 uppercase"
+          <div
+            v-for="column in columns"
+            :key="column.id"
+            class="flex justify-between items-center gap-4"
+          >
+            <Skeleton
+              variant="text"
+              height="h-3"
+              width="w-1/4"
+            />
+            <Skeleton
+              variant="text"
+              height="h-4"
+              width="w-1/3"
+            />
+          </div>
+        </div>
+      </template>
+
+      <template v-else>
+        <div
+          v-for="item in items"
+          :key="item.id"
+          :data-row-id="item.id"
+          class="bg-card border border-border rounded-lg p-4 shadow-sm"
+          :class="
+            props.isSelectable
+              ? 'cursor-pointer transition-all duration-150 hover:bg-default hover:shadow-md hover:-translate-y-0.5'
+              : ''
+          "
+          @click="onRowClick"
+        >
+          <slot
+            name="mobile-card"
+            :item="item"
+            :columns="columns"
+          >
+            <!-- Contenido por defecto si no se proporciona slot personalizado -->
+            <div class="space-y-2">
+              <div
+                v-for="column in columns"
+                :key="column.id"
+                class="flex justify-between items-center"
               >
-                {{ column.name }}
-              </span>
-              <div class="text-sm">
-                <slot
-                  :name="`cell-${column.id}`"
-                  :item="item"
-                  :value="getCellValue(item, column.id)"
+                <span
+                  class="text-xs font-medium text-gray-500 dark:text-gray-400 uppercase"
                 >
-                  {{ getCellValue(item, column.id) }}
-                </slot>
+                  {{ column.name }}
+                </span>
+                <div class="text-sm">
+                  <slot
+                    :name="`cell-${column.id}`"
+                    :item="item"
+                    :value="getCellValue(item, column.id)"
+                  >
+                    {{ getCellValue(item, column.id) }}
+                  </slot>
+                </div>
               </div>
             </div>
-          </div>
-        </slot>
-      </div>
+          </slot>
+        </div>
+      </template>
 
       <!-- Mensaje cuando no hay items -->
       <div
-        v-if="items.length === 0"
+        v-if="!props.loading && items.length === 0"
         class="text-center py-10 flex flex-col items-center gap-1"
       >
         <Lottie
@@ -243,6 +294,7 @@
 import { computed } from 'vue'
 import Lottie from './Lottie.vue'
 import Pagination from './Pagination.vue'
+import Skeleton from './Skeleton.vue'
 import defaultEmptyAnimation from '../assets/empty-state.json'
 
 const roundedClasses = {
@@ -336,6 +388,8 @@ const props = withDefaults(
     isBordered?: boolean
     isSelectable?: boolean
     scrollable?: boolean
+    loading?: boolean
+    loadingRows?: number
     headerColor?: string
     isBodyColored?: boolean
     bodyColor?: string
@@ -362,6 +416,8 @@ const props = withDefaults(
     isBordered: false,
     isSelectable: false,
     scrollable: false,
+    loading: false,
+    loadingRows: 5,
     headerColor: 'bg-default text-gray-600 dark:text-white/70',
     isBodyColored: false,
     bodyColor: 'bg-card',

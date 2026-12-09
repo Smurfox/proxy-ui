@@ -360,6 +360,8 @@ export interface TableProps {
   isBordered?: boolean
   isSelectable?: boolean
   scrollable?: boolean
+  loading?: boolean
+  loadingRows?: number
   headerColor?: string
   isBodyColored?: boolean
   bodyColor?: string
